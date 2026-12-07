@@ -43,7 +43,7 @@
   }
 
   async function api(method = "GET", body = null) {
-    const res = await fetch(SYNC_URL, {
+    const res = await (window.HubAuth ? window.HubAuth.authFetch : fetch)(SYNC_URL, {
       method,
       headers: { "Content-Type": "application/json" },
       body: body ? JSON.stringify(body) : undefined,
